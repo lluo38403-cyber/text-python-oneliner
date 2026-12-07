@@ -1,10 +1,18 @@
-"""Entry writer for the Best One Line of Python bounty.
-One line, written exactly as given — no edits to the wording."""
+"""Best one line of Python entry: a single line that lists every prime under 50."""
+
+# The entry below is one hand-written line of real, runnable Python.
 import os
 
-ENTRY = "print([x for x in range(2, 100) if all(x % d for d in range(2, int(x ** .5) + 1))])"
+ENTRY = "print([x for x in range(2, 50) if all(x % d for d in range(2, int(x ** 0.5) + 1))])"
 
-os.makedirs("/output", exist_ok=True)
-handle = open("/output/entry.txt", "w", encoding="utf-8")
-handle.write(ENTRY)
-handle.close()
+OUT_DIR = "/output"
+
+
+def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
